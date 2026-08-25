@@ -1,0 +1,30 @@
+{
+  "title": "TMT kapu",
+  "config": {
+    "step": {
+      "user": {
+        "title": "TMT kapu beállítása",
+        "data": {
+          "device_name": "BLE-eszköz neve",
+          "pin": "PIN-kód"
+        }
+      },
+      "reconfigure": {
+        "title": "TMT kapu újrakonfigurálása",
+        "data": {
+          "device_name": "BLE-eszköz neve",
+          "pin": "PIN-kód",
+          "src": "Forrásazonosító",
+          "address": "BLE-cím"
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "Az újrakonfigurálás sikerült"
+    },
+    "error": {
+      "device_not_found": "Az eszköz nem található a Home Assistant Bluetooth-gyorsítótárában",
+      "invalid_address": "Érvénytelen Bluetooth-cím"
+    }
+  }
+}

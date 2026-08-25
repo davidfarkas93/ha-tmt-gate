@@ -1,0 +1,19 @@
+{
+  "domain": "tmt_gate",
+  "name": "TMT Gate",
+  "bluetooth": [
+    {
+      "local_name": "WBT01-*",
+      "connectable": true
+    }
+  ],
+  "codeowners": ["@davidfarkas93"],
+  "config_flow": true,
+  "dependencies": ["bluetooth"],
+  "documentation": "https://github.com/davidfarkas93/ha-tmt-gate",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/davidfarkas93/ha-tmt-gate/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

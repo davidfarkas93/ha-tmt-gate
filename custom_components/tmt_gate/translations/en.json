@@ -1,0 +1,30 @@
+{
+  "title": "TMT Gate",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up TMT Gate",
+        "data": {
+          "device_name": "BLE device name",
+          "pin": "PIN"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure TMT Gate",
+        "data": {
+          "device_name": "BLE device name",
+          "pin": "PIN",
+          "src": "Source ID",
+          "address": "BLE address"
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "Reconfiguration successful"
+    },
+    "error": {
+      "device_not_found": "Device not found in the Home Assistant Bluetooth cache",
+      "invalid_address": "Invalid Bluetooth address"
+    }
+  }
+}
