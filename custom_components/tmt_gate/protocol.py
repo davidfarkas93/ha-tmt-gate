@@ -45,6 +45,14 @@ def parse_rs_position(text: str) -> int | None:
         raw_position = int(parts[3], 16)
     except ValueError:
         return None
+
+    # The controller jitters by a few raw counts at both mechanical endpoints.
+    # Treat that noise as the endpoint instead of exposing a false 1-2% opening.
+    if raw_position <= 0x05:
+        return 0
+    if raw_position >= 0xDF:
+        return 100
+
     return max(0, min(100, round(raw_position / 0xE4 * 100)))
 
 

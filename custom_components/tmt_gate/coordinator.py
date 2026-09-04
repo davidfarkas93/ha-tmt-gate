@@ -47,6 +47,7 @@ class TmtGateCoordinator(DataUpdateCoordinator[dict]):
         )
 
         self.state: str | None = None
+        self.raw_state: str | None = None
         self.raw_rs: str | None = None
         self.position: int | None = None
         self.available = False
@@ -95,8 +96,7 @@ class TmtGateCoordinator(DataUpdateCoordinator[dict]):
 
                 try:
                     recovered_state = await self.client.async_read_current_state()
-                    self.state = recovered_state
-                    self._apply_state_snap(recovered_state)
+                    self._apply_reported_state(recovered_state)
                     _LOGGER.debug("Recovered state from C004: %s", recovered_state)
                 except Exception as err:
                     _LOGGER.warning("Failed to read current state from C004: %s", err)
@@ -159,8 +159,7 @@ class TmtGateCoordinator(DataUpdateCoordinator[dict]):
 
     @callback
     def _handle_state(self, state: str) -> None:
-        self.state = state
-        self._apply_state_snap(state)
+        self._apply_reported_state(state)
         self._push_state()
 
     @callback
@@ -173,6 +172,7 @@ class TmtGateCoordinator(DataUpdateCoordinator[dict]):
         self.async_set_updated_data(
             {
                 "state": self.state,
+                "raw_state": self.raw_state,
                 "raw_rs": self.raw_rs,
                 "position": self.position,
                 "available": self.available,
@@ -183,6 +183,22 @@ class TmtGateCoordinator(DataUpdateCoordinator[dict]):
 
     def _normalize_state(self, state: str | None) -> str:
         return (state or "").strip()
+
+    def _apply_reported_state(self, state: str | None) -> None:
+        """Store telemetry without replacing known truth with a NULL sentinel."""
+        normalized = self._normalize_state(state)
+        self.raw_state = normalized or None
+
+        if not normalized or normalized.upper() == "NULL":
+            _LOGGER.debug(
+                "Ignoring unknown C004 state %r; keeping effective state %r",
+                normalized,
+                self.state,
+            )
+            return
+
+        self.state = normalized
+        self._apply_state_snap(normalized)
 
     def _apply_state_snap(self, state: str | None) -> None:
         normalized = self._normalize_state(state)

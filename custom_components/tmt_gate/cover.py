@@ -79,7 +79,8 @@ class TmtGateCover(TmtGateEntity, CoverEntity):
     def extra_state_attributes(self) -> dict:
         state = (self.coordinator.state or "").strip()
         return {
-            "raw_state": state,
+            "raw_state": self.coordinator.raw_state,
+            "effective_state": state or None,
             "raw_rs": self.coordinator.raw_rs,
             "pedestrian_mode": state.startswith(("PedOpening", "PedOpened")),
             "position_estimated": True,

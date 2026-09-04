@@ -29,6 +29,11 @@ def test_compute_key_is_stable() -> None:
 
 def test_parse_rs_position() -> None:
     assert parse_rs_position("C=ACK RS:00,80,A2,00,40") == 0
+    assert parse_rs_position("C=ACK RS:00,80,A2,02,40") == 0
+    assert parse_rs_position("C=ACK RS:00,80,A2,05,40") == 0
+    assert parse_rs_position("C=ACK RS:00,80,A2,06,40") == 3
+    assert parse_rs_position("C=ACK RS:00,80,A2,DE,40") == 97
+    assert parse_rs_position("C=ACK RS:00,80,A2,DF,40") == 100
     assert parse_rs_position("C=ACK RS:00,80,A2,E4,40") == 100
     assert parse_rs_position("invalid") is None
 
