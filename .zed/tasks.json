@@ -1,0 +1,30 @@
+[
+  {
+    "label": "Verify",
+    "command": "(test -x .venv/bin/python || uv venv --python 3.13 .venv) && .venv/bin/python -c 'import sys; assert sys.version_info[:2] == (3, 13)' && uv pip install --python .venv/bin/python -e '.[test]' && .venv/bin/ruff check . && .venv/bin/python -m pytest -q",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Setup",
+    "command": "(test -x .venv/bin/python || uv venv --python 3.13 .venv) && .venv/bin/python -c 'import sys; assert sys.version_info[:2] == (3, 13)' && uv pip install --python .venv/bin/python -e '.[test]'",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Lint",
+    "command": ".venv/bin/ruff check .",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Test",
+    "command": ".venv/bin/python -m pytest -q",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]
